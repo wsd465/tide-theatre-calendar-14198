@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海上来信 · 潮汐剧场选票</title>
+<link rel="icon" href="../inputs/art/tide.svg"><link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap mast"><img src="../inputs/art/tide.svg" width="36" height="36" alt=""><strong>潮汐剧场</strong><small>TIDE THEATRE</small><button id="help"><i data-i="info"></i>购票须知</button></div></header>
+<main class="wrap">
+<section class="poster" aria-label="演出信息">
+<div>原创音乐剧</div>
+<h1>海上来信</h1><em lang="en">Letters from the Sea</em>
+<p><i data-i="pin"></i>潮汐剧场 · 大剧场<i data-i="time"></i>约 110 分钟</p>
+</section>
+<div class="layout">
+<section class="calendar panel" aria-label="演出日历">
+<div class="tools">
+<h2 id="month" aria-live="polite"></h2>
+<button id="prev" aria-label="上个月"><i data-i="left"></i></button>
+<button id="next" aria-label="下个月"><i data-i="right"></i></button>
+<ul><li>可订</li><li>紧张</li><li>售罄</li></ul>
+</div>
+<div class="week"><span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span></div>
+<div id="days"></div>
+</section>
+<section class="ticket panel" aria-label="场次及票数">
+<h2><i data-i="ticket"></i>已选场次</h2><span class="barcode" aria-hidden="true"></span>
+<strong id="date"></strong>
+<div id="slots"></div>
+<div class="count"><b>票数</b><small>限购 4 张</small>
+<button id="minus" aria-label="减少一张"><i data-i="minus"></i></button><b id="quantity"></b><button id="plus" aria-label="增加一张"><i data-i="plus"></i></button></div>
+<div class="unit"><span>标准票</span><span id="detail"></span></div>
+<div class="tear"></div>
+<div class="total"><b>合计</b><strong id="amount"></strong></div>
+<button id="confirm">确认选票<i data-i="arrow"></i></button>
+</section>
+</div>
+<div role="status" id="summary" class="sr"></div>
+</main>
+<dialog aria-labelledby="heading"><h2 id="heading"></h2><p id="message"></p><form method="dialog"><button>关闭</button></form></dialog>
+</body></html>

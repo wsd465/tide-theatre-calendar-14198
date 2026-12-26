@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>设计稿叠图校对</title><link rel="icon" href="../inputs/art/tide.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5ebe9;color:#142f39;font:14px Arial,"Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:14px;padding:14px;background:#fff}
+a{color:#08786f}label{display:flex;gap:6px;align-items:center}
+select,button{font:inherit;background:white;border:1px solid #a7b6b4;border-radius:6px;padding:6px;cursor:pointer}
+input{accent-color:#08786f}#shell{margin:14px auto}main{position:relative;transform-origin:top left}
+iframe,img{border:0;position:absolute;inset:0;width:100%;height:100%}img{pointer-events:none}
+footer{padding:0 14px 16px;line-height:1.7;text-align:center}
+</style>
+<header><a href="./">返回检查页</a><b>设计稿校对</b>
+<select id="scene" aria-label="设计状态"><option value="S01">S01 · 三月</option><option value="S02">S02 · 四月</option><option value="S03">S03 · 五月</option></select>
+<select id="width" aria-label="画布"><option value="1440">1440 × 900</option><option value="390">390 × 844</option></select>
+<label>设计稿 <input id="opacity" type="range" min="0" max="100" value="50"><output id="value"></output></label>
+<button id="off">关闭参照</button><button id="reset">还原本帧</button><label><input id="actual" type="checkbox">原尺寸</label>
+</header>
+<div id="shell"><main><iframe title="可交互实现"></iframe><img alt="参照帧"></main></div>
+<footer>更换编号或尺寸会还原该帧的默认选择。拖动滑杆只改变设计稿透明度，网页始终可点。<br>比对自选状态前请点「还原本帧」。测量像素时勾选原尺寸，浏览器缩放设为 100%。</footer>
+<script>
+const $=s=>document.querySelector(s), m=$('main'), view=$('iframe'), overlay=$('img');
+function fit(){
+ const w=Number($('#width').value), h=w===390?844:900;
+ const k=$('#actual').checked?1:Math.min(1,(document.documentElement.clientWidth-24)/w);
+ Object.assign(m.style,{width:w+'px',height:h+'px',transform:'scale('+k+')'});
+ Object.assign($('#shell').style,{width:w*k+'px',height:h*k+'px'});
+}
+function load(){
+ fit();
+ const state=$('#scene').value;
+ view.src='../reference/?state='+state;
+ overlay.src='../inputs/frames/'+state+'-'+$('#width').value+'.png';
+ overlay.alt=state+' 设计稿';
+}
+function blend(){
+ const v=$('#opacity').value;
+ overlay.style.opacity=v/100;overlay.hidden=+v===0;
+ $('#value').value=v+'%';
+}
+onresize=fit;$('#actual').onchange=fit;
+$('#opacity').oninput=blend;$('#off').onclick=()=>{$('#opacity').value=0;blend()};
+$('#scene').onchange=$('#width').onchange=$('#reset').onclick=load;
+load(); blend();
+</script></html>
